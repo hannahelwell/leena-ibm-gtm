@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leena AI × IBM GTM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=IBM+Plex+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident partner-enablement hub — clear, executive, action-first
+   IDEA: a field playbook binder with tabs a seller flips to
+   PICTURE: route map of the deal motion — IBM seller → IBM Ecosystem Partner → client, Leena white-glove riding alongside
+   COLOUR and TYPE: Leena navy gradient + brand blue #0F72EE, IBM blue as support, green for "live"; Poppins, IBM Plex for IBM labels
+   LAYOUT: dark masthead with tab bar, one view per tab, content 1240px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1220);--soft:light-dark(#F3F8FE,#111b2e);--card:light-dark(#ffffff,#13203a);
+--ink:light-dark(#060708,#f2f6ff);--ink2:light-dark(#333333,#c9d6ee);--mute:light-dark(#6b7078,#8fa0bd);
+--line:light-dark(#dfe7f3,#243556);--blue:#0F72EE;--hl:light-dark(#0F72EE,#6DAEFF);--ibm:#0f62fe;
+--green:#08AD76;--orange:#F18A22;--navy:#0a1a3f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,Arial,sans-serif;overflow-x:clip}
+a{color:var(--hl)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.ibmw{font-family:"IBM Plex Sans",Arial,sans-serif;font-weight:600;letter-spacing:.02em}
+/* masthead */
+header{background:linear-gradient(120deg,#06123a 0%,#0b2a7a 55%,#0F72EE 130%);color:#fff;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px) 6px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.top svg.logo{height:28px;width:auto}
+.x{opacity:.6;font-size:20px}.ibmtag{font-size:22px}
+.status{margin-left:auto;font-size:13px;color:#D6E6FF;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #08ad7633}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:none}
+nav a{flex:none;color:#D6E6FF;text-decoration:none;font-weight:500;font-size:15px;padding:12px 14px 14px;border-bottom:3px solid transparent;min-height:44px}
+nav a:hover{color:#fff}nav a[aria-current=page]{color:#fff;border-color:#6DAEFF}
+nav a:focus-visible,button:focus-visible,.card a:focus-visible{outline:3px solid #6DAEFF;outline-offset:2px}
+/* hero */
+.hero{background:linear-gradient(120deg,#06123a 0%,#0b2a7a 55%,#0F72EE 130%);color:#fff;padding-top:clamp(24px,3vw,44px)}
+.heroG{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 16px;font-weight:700;text-wrap:balance}
+h1 b{color:#6DAEFF}
+.lede{font-size:17px;color:#D6E6FF;max-width:56ch;margin:0 0 22px}
+.dates{display:flex;flex-wrap:wrap;gap:10px}
+.date{background:#ffffff14;border:1px solid #ffffff2e;border-radius:12px;padding:10px 14px}
+.date b{display:block;font-size:20px;white-space:nowrap}.date span{font-size:13px;color:#D6E6FF}
+.map{width:100%;height:auto;display:block}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 10px;font-weight:700;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 6px;font-weight:600}
+.sub{color:var(--ink2);max-width:68ch;margin:0 0 28px}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p{margin:0;color:var(--ink2)}
+.soft{background:var(--soft)}
+.ico{width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px;background:light-dark(#EEF4FF,#1b2d52);color:var(--hl);white-space:nowrap}
+.tag.g{background:light-dark(#e3f6ef,#0f3a2e);color:light-dark(#067a54,#5fe0b3)}
+.tag.o{background:light-dark(#fdf0e2,#3d2a12);color:light-dark(#a95a0c,#f7b56c)}
+.summary{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.summary p{color:var(--ink2);margin:0 0 14px}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative;color:var(--ink2)}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:17px;width:12px;height:7px;border:solid var(--blue);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.ph{border-top:4px solid var(--blue);padding-top:16px}
+.ph .when{font-size:13px;font-weight:600;color:var(--hl);white-space:nowrap}
+.ph ul{margin:10px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}.ph li{margin-bottom:6px}
+.ph.done{border-color:var(--green)}.ph.now{border-color:var(--orange)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:10px 12px;border-bottom:2px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.steps{counter-reset:s;display:grid;gap:0}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center}
+.step p{margin:0;color:var(--ink2)}
+.big{font-size:clamp(44px,6vw,72px);font-weight:700;line-height:1;color:var(--hl)}
+.res a.go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:600;text-decoration:none;min-height:44px}
+.res .pend{margin-top:14px;font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.cta{background:var(--blue);color:#fff;border-radius:16px;padding:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.cta p{margin:0;color:#D6E6FF}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:#fff;color:#0a2a7a;font-weight:600;text-decoration:none;border:0;font:600 15px Poppins,sans-serif;cursor:pointer}
+footer{background:#06123a;color:#8DBBFF;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:900px){.heroG,.summary{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}header{position:static}}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}.status{margin-left:0;width:100%}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 8;animation:m 1.6s linear infinite}@keyframes m{to{stroke-dashoffset:-28}}}
+
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin:26px 0}
+.kv .card{padding:18px}.kv b{display:block;font-size:clamp(30px,3.4vw,40px);line-height:1.05;color:var(--hl)}
+.kv span{font-size:14px;color:var(--ink2)}.kv small{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+.agent h3{color:var(--hl)}.agent .n{font-size:14px;font-weight:600;color:var(--mute)}
+.agent ul{margin:12px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}
+.tagcode{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.code{font:600 18px "IBM Plex Sans",monospace;background:#fff;color:#0a2a7a;padding:6px 14px;border-radius:8px}
+.copy{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #ffffff80;background:transparent;color:#fff;font:600 14px Poppins,sans-serif;cursor:pointer}
+.vid{background:#06123a;border-radius:18px;overflow:hidden;aspect-ratio:16/9}
+.vid video{width:100%;height:100%;display:block;background:#06123a}
+.chap{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chap button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Poppins,sans-serif;cursor:pointer}
+.chap button:hover{border-color:var(--blue)}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.s-live{background:light-dark(#e3f6ef,#0f3a2e);color:light-dark(#067a54,#5fe0b3)}
+.s-prog{background:light-dark(#EEF4FF,#1b2d52);color:var(--hl)}
+.s-sched{background:light-dark(#f1eaff,#2c2050);color:light-dark(#6b3fd1,#c9b0ff)}
+.s-tbd{background:light-dark(#f0f1f3,#222b3b);color:var(--mute)}
+td.when{white-space:nowrap;font-weight:600;color:var(--ink)}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.sig .card{padding:18px}.sig q{display:block;font-weight:600;color:var(--ink);quotes:"\201C" "\201D";margin-bottom:6px}
+.sig .who{font-size:13px;color:var(--mute)}.sig .lead{font-size:14px;color:var(--hl);font-weight:500;margin-top:6px}
+ol.q{margin:0;padding-left:22px;color:var(--ink2)}ol.q li{padding:6px 0}
+.res a.go::after{content:"↗";font-weight:400}
+.res .aud{font-size:13px;color:var(--mute);margin-top:4px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.people .card{padding:18px}.people .r{font-size:14px;color:var(--mute)}.people a{font-size:15px;overflow-wrap:anywhere}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <span class="ibmw ibmtag">IBM watsonx Orchestrate</span>
+    <span class="x">×</span><svg class="logo" role="img" aria-label="Leena AI" viewBox="0 0 920 248" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1785_1873)">
+<path d="M206.771 176.429C195.745 176.407 184.972 173.108 175.815 166.947C166.658 160.786 159.526 152.041 155.321 141.816C151.116 131.59 150.026 120.344 152.19 109.498C154.353 98.652 159.672 88.6923 167.475 80.8776C175.278 73.0629 185.215 67.7437 196.031 65.5921C206.846 63.4404 218.054 64.5528 228.24 68.7888C238.425 73.0247 247.13 80.1943 253.256 89.3914C259.381 98.5886 262.652 109.401 262.655 120.462V132.313H176.841C178.72 137.035 181.682 141.245 185.489 144.602C189.295 147.959 193.837 150.367 198.745 151.631C203.654 152.896 208.791 152.98 213.738 151.878C218.685 150.776 223.304 148.519 227.218 145.289L229.393 143.483L247.63 158.83L244.857 161.448C234.511 171.101 220.899 176.455 206.771 176.429V176.429ZM236.697 108.568C234.322 102.549 230.199 97.3844 224.862 93.7453C219.526 90.1062 213.222 88.1603 206.769 88.1603C200.316 88.1603 194.012 90.1062 188.675 93.7453C183.338 97.3844 179.215 102.549 176.841 108.568H236.697Z" fill="#3F444D"/>
+<path d="M206.771 176.429C195.745 176.407 184.972 173.108 175.815 166.947C166.658 160.786 159.526 152.041 155.321 141.816C151.116 131.59 150.026 120.344 152.19 109.498C154.353 98.652 159.672 88.6923 167.475 80.8776C175.278 73.0629 185.215 67.7437 196.031 65.5921C206.846 63.4404 218.054 64.5528 228.24 68.7888C238.425 73.0247 247.13 80.1943 253.256 89.3914C259.381 98.5886 262.652 109.401 262.655 120.462V132.313H176.841C178.72 137.035 181.682 141.245 185.489 144.602C189.295 147.959 193.837 150.367 198.745 151.631C203.654 152.896 208.791 152.98 213.738 151.878C218.685 150.776 223.304 148.519 227.218 145.289L229.393 143.483L247.63 158.83L244.857 161.448C234.511 171.101 220.899 176.455 206.771 176.429V176.429ZM236.697 108.568C234.322 102.549 230.199 97.3844 224.862 93.7453C219.526 90.1062 213.222 88.1603 206.769 88.1603C200.316 88.1603 194.012 90.1062 188.675 93.7453C183.338 97.3844 179.215 102.549 176.841 108.568H236.697Z" fill="white"/>
+<path d="M326.278 176.423C315.628 176.405 305.206 173.33 296.241 167.561C287.277 161.793 280.145 153.572 275.688 143.869C271.23 134.166 269.633 123.386 271.085 112.802C272.536 102.218 276.976 92.2715 283.881 84.137C290.785 76.0025 299.865 70.0196 310.049 66.8946C320.233 63.7696 331.096 63.633 341.355 66.501C351.614 69.369 360.841 75.1218 367.946 83.0802C375.052 91.0386 379.739 100.87 381.454 111.415C381.942 114.397 382.185 117.415 382.18 120.438V132.314H296.365C298.244 137.036 301.207 141.247 305.014 144.604C308.82 147.962 313.363 150.37 318.272 151.635C323.181 152.899 328.318 152.983 333.266 151.881C338.213 150.779 342.832 148.52 346.746 145.29L348.925 143.484L367.161 158.831L364.35 161.453C354.008 171.102 340.401 176.452 326.278 176.423V176.423ZM356.204 108.562C353.818 102.556 349.691 97.4058 344.357 93.7776C339.023 90.1495 332.726 88.21 326.281 88.21C319.836 88.21 313.54 90.1495 308.205 93.7776C302.871 97.4058 298.744 102.556 296.358 108.562H356.204Z" fill="#3F444D"/>
+<path d="M326.278 176.423C315.628 176.405 305.206 173.33 296.241 167.561C287.277 161.793 280.145 153.572 275.688 143.869C271.23 134.166 269.633 123.386 271.085 112.802C272.536 102.218 276.976 92.2715 283.881 84.137C290.785 76.0025 299.865 70.0196 310.049 66.8946C320.233 63.7696 331.096 63.633 341.355 66.501C351.614 69.369 360.841 75.1218 367.946 83.0802C375.052 91.0386 379.739 100.87 381.454 111.415C381.942 114.397 382.185 117.415 382.18 120.438V132.314H296.365C298.244 137.036 301.207 141.247 305.014 144.604C308.82 147.962 313.363 150.37 318.272 151.635C323.181 152.899 328.318 152.983 333.266 151.881C338.213 150.779 342.832 148.52 346.746 145.29L348.925 143.484L367.161 158.831L364.35 161.453C354.008 171.102 340.401 176.452 326.278 176.423V176.423ZM356.204 108.562C353.818 102.556 349.691 97.4058 344.357 93.7776C339.023 90.1495 332.726 88.21 326.281 88.21C319.836 88.21 313.54 90.1495 308.205 93.7776C302.871 97.4058 298.744 102.556 296.358 108.562H356.204Z" fill="white"/>
+<path d="M0 176.439V0H23.6978V152.683H109.257V176.456L0 176.439Z" fill="#3F444D"/>
+<path d="M0 176.439V0H23.6978V152.683H109.257V176.456L0 176.439Z" fill="white"/>
+<path d="M511.892 176.429V120.448C511.892 111.884 508.501 103.671 502.465 97.6159C496.429 91.5605 488.242 88.1585 479.706 88.1585C471.169 88.1585 462.982 91.5605 456.946 97.6159C450.91 103.671 447.519 111.884 447.519 120.448V176.429H423.821V64.4524H447.519V74.6218C455.887 68.7161 465.711 65.2277 475.92 64.5365C486.128 63.8453 496.33 65.9778 505.414 70.7018C514.497 75.4258 522.115 82.5601 527.436 91.3274C532.756 100.095 535.577 110.159 535.59 120.423V176.422L511.892 176.429Z" fill="#3F444D"/>
+<path d="M511.892 176.429V120.448C511.892 111.884 508.501 103.671 502.465 97.6159C496.429 91.5605 488.242 88.1585 479.706 88.1585C471.169 88.1585 462.982 91.5605 456.946 97.6159C450.91 103.671 447.519 111.884 447.519 120.448V176.429H423.821V64.4524H447.519V74.6218C455.887 68.7161 465.711 65.2277 475.92 64.5365C486.128 63.8453 496.33 65.9778 505.414 70.7018C514.497 75.4258 522.115 82.5601 527.436 91.3274C532.756 100.095 535.577 110.159 535.59 120.423V176.422L511.892 176.429Z" fill="white"/>
+<path d="M631.402 176.426V166.246C623.039 172.157 613.218 175.649 603.011 176.343C592.805 177.036 582.604 174.903 573.524 170.178C564.443 165.452 556.83 158.315 551.517 149.545C546.203 140.775 543.394 130.709 543.394 120.447C543.394 110.184 546.203 100.118 551.517 91.3485C556.83 82.5786 564.443 75.4413 573.524 70.7156C582.604 65.9899 592.805 63.8573 603.011 64.5506C613.218 65.2439 623.039 68.7364 631.402 74.647V64.4493H655.1V176.426H631.402ZM599.215 88.2121C592.864 88.2241 586.659 90.1244 581.384 93.6728C576.109 97.2213 572 102.259 569.578 108.149C567.155 114.039 566.527 120.517 567.773 126.764C569.019 133.012 572.084 138.749 576.579 143.251C581.074 147.752 586.798 150.816 593.028 152.055C599.258 153.294 605.714 152.653 611.581 150.212C617.448 147.772 622.462 143.641 625.99 138.343C629.518 133.045 631.401 126.816 631.402 120.445C631.392 111.89 627.996 103.69 621.96 97.647C615.924 91.6043 607.743 88.2144 599.215 88.2228V88.2121Z" fill="#3F444D"/>
+<path d="M631.402 176.426V166.246C623.039 172.157 613.218 175.649 603.011 176.343C592.805 177.036 582.604 174.903 573.524 170.178C564.443 165.452 556.83 158.315 551.517 149.545C546.203 140.775 543.394 130.709 543.394 120.447C543.394 110.184 546.203 100.118 551.517 91.3485C556.83 82.5786 564.443 75.4413 573.524 70.7156C582.604 65.9899 592.805 63.8573 603.011 64.5506C613.218 65.2439 623.039 68.7364 631.402 74.647V64.4493H655.1V176.426H631.402ZM599.215 88.2121C592.864 88.2241 586.659 90.1244 581.384 93.6728C576.109 97.2213 572 102.259 569.578 108.149C567.155 114.039 566.527 120.517 567.773 126.764C569.019 133.012 572.084 138.749 576.579 143.251C581.074 147.752 586.798 150.816 593.028 152.055C599.258 153.294 605.714 152.653 611.581 150.212C617.448 147.772 622.462 143.641 625.99 138.343C629.518 133.045 631.401 126.816 631.402 120.445C631.392 111.89 627.996 103.69 621.96 97.647C615.924 91.6043 607.743 88.2144 599.215 88.2228V88.2121Z" fill="white"/>
+<path d="M130.541 247.343C128.763 247.345 127.002 246.995 125.359 246.314C123.715 245.633 122.222 244.633 120.963 243.373C119.705 242.113 118.707 240.616 118.025 238.968C117.343 237.321 116.992 235.554 116.991 233.771V120.445C117.043 96.5909 126.522 73.7307 143.35 56.8774C160.178 40.0241 182.981 30.5535 206.76 30.5422H326.285C350.053 30.5422 372.847 40.0141 389.653 56.8742C406.46 73.7343 415.901 96.6015 415.901 120.445C415.901 144.289 406.46 167.156 389.653 184.016C372.847 200.876 350.053 210.348 326.285 210.348H209.211C208.159 210.346 207.122 210.589 206.18 211.058L136.646 245.831C134.76 246.802 132.672 247.313 130.552 247.322L130.541 247.343ZM206.767 54.2874C189.267 54.2911 172.483 61.2587 160.098 73.6616C147.713 86.0644 140.738 102.889 140.703 120.445V217.289L195.526 189.832C199.774 187.71 204.455 186.606 209.2 186.607H326.274C343.765 186.607 360.539 179.636 372.907 167.229C385.275 154.822 392.223 137.994 392.223 120.447C392.223 102.9 385.275 86.0725 372.907 73.6652C360.539 61.2578 343.765 54.2874 326.274 54.2874H206.767Z" fill="#3F444D"/>
+<path d="M130.541 247.343C128.763 247.345 127.002 246.995 125.359 246.314C123.715 245.633 122.222 244.633 120.963 243.373C119.705 242.113 118.707 240.616 118.025 238.968C117.343 237.321 116.992 235.554 116.991 233.771V120.445C117.043 96.5909 126.522 73.7307 143.35 56.8774C160.178 40.0241 182.981 30.5535 206.76 30.5422H326.285C350.053 30.5422 372.847 40.0141 389.653 56.8742C406.46 73.7343 415.901 96.6015 415.901 120.445C415.901 144.289 406.46 167.156 389.653 184.016C372.847 200.876 350.053 210.348 326.285 210.348H209.211C208.159 210.346 207.122 210.589 206.18 211.058L136.646 245.831C134.76 246.802 132.672 247.313 130.552 247.322L130.541 247.343ZM206.767 54.2874C189.267 54.2911 172.483 61.2587 160.098 73.6616C147.713 86.0644 140.738 102.889 140.703 120.445V217.289L195.526 189.832C199.774 187.71 204.455 186.606 209.2 186.607H326.274C343.765 186.607 360.539 179.636 372.907 167.229C385.275 154.822 392.223 137.994 392.223 120.447C392.223 102.9 385.275 86.0725 372.907 73.6652C360.539 61.2578 343.765 54.2874 326.274 54.2874H206.767Z" fill="white"/>
+<path d="M837.847 176.74L820.37 129.651H753.458L736.314 176.74H706.165L771.645 6.46484H802.771L868.254 176.74H837.847ZM812.83 105.757L796.436 59.5899C795.236 56.5005 793.585 51.6298 791.484 44.978C789.383 38.3261 787.926 33.4543 787.112 30.3625C784.627 40.954 781.469 51.3753 777.658 61.5627L761.848 105.771L812.83 105.757Z" fill="#3F444D"/>
+<path d="M837.847 176.74L820.37 129.651H753.458L736.314 176.74H706.165L771.645 6.46484H802.771L868.254 176.74H837.847ZM812.83 105.757L796.436 59.5899C795.236 56.5005 793.585 51.6298 791.484 44.978C789.383 38.3261 787.926 33.4543 787.112 30.3625C784.627 40.954 781.469 51.3753 777.658 61.5627L761.848 105.771L812.83 105.757Z" fill="white"/>
+<path d="M891.371 176.76V7.17261H920.021V176.76H891.371Z" fill="#3F444D"/>
+<path d="M891.371 176.76V7.17261H920.021V176.76H891.371Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_1785_1873">
+<rect width="920" height="247.344" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+    <span class="status"><span class="dot"></span>TechZone environment live 12/4</span>
+  </div>
+  <nav id="nav" aria-label="Sections">
+    <a href="#overview">Executive summary</a>
+    <a href="#sales-play">Sales play</a>
+    <a href="#demo">Demo</a>
+    <a href="#plan">GTM plan &amp; tracker</a>
+    <a href="#partners">Ecosystem Partners</a>
+    <a href="#white-glove">White-glove</a>
+    <a href="#enablement">Enablement &amp; discovery</a>
+    <a href="#resources">Seller kit &amp; contacts</a>
+  </nav>
+</header>
+
+<main>
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+  <div class="band hero"><div class="wrap heroG">
+    <div>
+      <h1>Deploy HR, IT and finance agents in <b>45 days</b> with Leena AI on watsonx Orchestrate</h1>
+      <p class="lede">The joint go-to-market plan for IBM sellers and IBM Ecosystem Partners: what we sell, how we sell it together, and how the first 20–30 white-glove deals become a motion every partner can repeat.</p>
+      <div class="dates">
+        <div class="date"><b>Dec 4</b><span>TechZone sandbox live</span></div>
+        <div class="date"><b>Feb 3</b><span>Client event, One Madison Innovation Studio</span></div>
+        <div class="date"><b>20–30</b><span>white-glove deals</span></div>
+      </div>
+    </div>
+    <svg class="map" viewBox="0 0 560 350" role="img" aria-label="Deal motion: IBM seller and IBM Ecosystem Partner take Leena AI to the client, with Leena AI white-glove support across every step and TD SYNNEX available as a reference if needed">
+      <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#6DAEFF" stop-opacity=".0"/><stop offset=".5" stop-color="#6DAEFF" stop-opacity=".35"/><stop offset="1" stop-color="#6DAEFF" stop-opacity="0"/></linearGradient></defs>
+      <rect x="20" y="262" width="520" height="70" rx="35" fill="url(#gl)"/>
+      <rect x="20" y="262" width="520" height="70" rx="35" fill="none" stroke="#6DAEFF" stroke-opacity=".6"/>
+      <text x="280" y="293" text-anchor="middle" fill="#fff" font-size="15" font-weight="600" font-family="Poppins">Leena AI white-glove team</text>
+      <text x="280" y="314" text-anchor="middle" fill="#D6E6FF" font-size="12.5" font-family="Poppins">alongside every deal, from first call to go-live</text>
+      <rect x="180" y="18" width="200" height="42" rx="21" fill="#ffffff0d" stroke="#8DBBFF" stroke-opacity=".7" stroke-dasharray="4 4"/>
+      <text x="280" y="36" text-anchor="middle" fill="#D6E6FF" font-size="12.5" font-weight="600" font-family="Poppins">TD SYNNEX (VAD)</text>
+      <text x="280" y="52" text-anchor="middle" fill="#8DBBFF" font-size="11" font-family="Poppins">reference and help if needed</text>
+      <path d="M280 60 V104" stroke="#8DBBFF" stroke-opacity=".6" stroke-dasharray="3 4"/>
+      <path class="flow" d="M136 150 H234 M326 150 H424" stroke="#6DAEFF" stroke-width="3" fill="none"/>
+      <g font-family="Poppins" text-anchor="middle">
+        <g transform="translate(90,150)"><circle r="44" fill="#0f62fe"/><circle r="44" fill="none" stroke="#fff" stroke-opacity=".35"/><text y="6" fill="#fff" font-size="17" font-weight="700" font-family="IBM Plex Sans">IBM</text><text y="72" fill="#fff" font-size="14" font-weight="600">IBM seller</text><text y="90" fill="#D6E6FF" font-size="12">brings the client</text></g>
+        <g transform="translate(280,150)"><circle r="46" fill="#13306e"/><circle r="46" fill="none" stroke="#6DAEFF" stroke-width="2"/><text y="-3" fill="#fff" font-size="13" font-weight="700" font-family="IBM Plex Sans">IBM</text><text y="14" fill="#fff" font-size="11.5" font-weight="600">Ecosystem</text><text y="74" fill="#fff" font-size="14" font-weight="600">Ecosystem Partner</text><text y="92" fill="#D6E6FF" font-size="12">leads, sells &amp; delivers</text></g>
+        <g transform="translate(470,150)"><circle r="44" fill="#0F72EE"/><path d="M-14 6 l9 9 l19 -22" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text y="72" fill="#fff" font-size="14" font-weight="600">Client</text><text y="90" fill="#D6E6FF" font-size="12">live on Leena AI</text></g>
+      </g>
+      <g stroke="#6DAEFF" stroke-opacity=".5" stroke-dasharray="3 5"><path d="M90 246 V262 M280 250 V262 M470 246 V262"/></g>
+    </svg>
+  </div></div>
+
+  <div class="band"><div class="wrap summary">
+    <div>
+      <h2>Executive summary</h2>
+      <p><b>The offer.</b> IBM watsonx Orchestrate with the Leena AI add-on gives employees one place to get answers and complete HR, IT and finance requests. Leena AI's three Universal Agents bring a library of 240+ prebuilt tasks and 200+ integrations; watsonx Orchestrate is the enterprise agent management platform that coordinates, governs and controls every connected agent as adoption grows. It is sold through IBM, on IBM paper.</p>
+      <p><b>The route to market.</b> IBM sellers source and co-sell, starting with Select-T and named accounts, and IBM Ecosystem Partners lead the client relationship, selling and delivering watsonx Orchestrate with the Leena AI add-on. We met with Ecosystem Partners at IBM TechXchange and are following up with their solution architects and client-facing teams. TD SYNNEX is our value-added distributor (VAD): partners can turn to it as a point of reference or for help with ordering if needed, but the relationship and the technology are led by IBM, the Ecosystem Partner and Leena AI.</p>
+      <p><b>White-glove first.</b> For the first 20–30 deals, Leena AI handholds every IBM seller, partner and client from first meeting through go-live. Each deal is written up as it happens, so the playbook partners use afterwards is built from real deals.</p>
+      <p><b>Momentum now.</b> The TechZone sandbox goes live December 4, seller enablement is under way with the Horizon leaders, solution architect training is following up our TechXchange meetings, and Leena AI and IBM will host clients at the One Madison Innovation Studio on February 3 from 2:30 to 5:30 PM ET.</p>
+    </div>
+    <div class="card soft">
+      <h3>What we're asking of you</h3>
+      <ul class="ticks">
+        <li><b>IBM sellers:</b> start with a clearly scoped HR or IT workflow in Select-T accounts and expand as the client sees value.</li>
+        <li><b>Tag every opportunity</b> in ISC with <b>Leena.ai</b> so it gets a white-glove lead.</li>
+        <li><b>Partners:</b> put solution architects and client-facing teams through enablement and the TechZone sandbox.</li>
+        <li><b>February 3:</b> invite clients and prospects to our event at the One Madison Innovation Studio, 2:30–5:30 PM ET.</li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- SALES PLAY -->
+<section class="view" id="v-sales-play"><div class="band"><div class="wrap">
+  <h2>The sales play: deploy HR, IT and finance agents in 45 days</h2>
+  <p class="sub">Employees request time off, reset passwords and check purchase-order status through one conversation. This play connects to the IBM Software Narrative.</p>
+  <div class="play">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Deploy faster</h3><p>Prebuilt agents and connectors cut the development work.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Reduce wait times</h3><p>Employees get answers and complete routine requests themselves, so support workloads drop.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Keep control</h3><p>watsonx Orchestrate coordinates, monitors and governs every connected agent as adoption grows.</p></div>
+  </div>
+
+  <div class="kv">
+    <div class="card"><b>240+</b><span>prebuilt tasks across HR, IT and finance</span><small>Reported by Leena AI</small></div>
+    <div class="card"><b>200+</b><span>enterprise integrations that read and write</span><small>Reported by Leena AI</small></div>
+    <div class="card"><b>43 days</b><span>average from signature to go-live</span><small>Reported by Leena AI, against a 45-day target</small></div>
+    <div class="card"><b>70%+</b><span>of tickets auto-resolved across deployments</span><small>Reported by Leena AI; never promise for a client</small></div>
+  </div>
+
+  <h3 style="margin:8px 0 14px">Three Universal Agents</h3>
+  <div class="grid">
+    <div class="card agent"><h3>Universal HR Agent</h3><div class="n">160+ prebuilt tasks</div><ul><li>Apply for and track time off</li><li>View a payslip, change direct deposit</li><li>Employment and address letters</li><li>New-hire and leaver tasks</li></ul></div>
+    <div class="card agent"><h3>Universal IT Agent</h3><div class="n">70 prebuilt tasks</div><ul><li>Password reset and account unlock</li><li>MFA setup and reset</li><li>Request software or a license</li><li>Raise and track incidents</li></ul></div>
+    <div class="card agent"><h3>Universal Finance Agent</h3><div class="n">12 tasks, configured per client</div><ul><li>Check PO and PR status</li><li>Track an overdue invoice</li><li>Confirm payment receipt</li><li>Update vendor payment details</li></ul></div>
+  </div>
+
+  <div class="summary" style="margin-top:32px">
+    <table class="stack">
+      <thead><tr><th>Who to target</th><th>Roles</th></tr></thead>
+      <tbody>
+        <tr><td>Primary</td><td>Head of AI, AI strategy leader, head of IT operations, CIO, CTO</td></tr>
+        <tr><td>Secondary</td><td>Head of development; line-of-business executives for finance, HR and operations</td></tr>
+        <tr><td>Lead with</td><td>IBM watsonx Orchestrate, with the Leena AI add-on</td></tr>
+        <tr><td>Territory</td><td>Select-T (priority for this velocity play) and named accounts</td></tr>
+        <tr><td>Best fit</td><td>1,000+ employees; strongest at 10,000+ with a fragmented HR, IT and finance stack and high Tier 1–2 ticket volume</td></tr>
+      </tbody>
+    </table>
+    <div class="cta" style="flex-direction:column;align-items:flex-start">
+      <h3 style="color:#fff">Tag your opportunity in ISC</h3>
+      <div class="tagcode"><span class="code">Leena.ai</span><button class="copy" id="cp">Copy code</button></div>
+      <p>Tagged opportunities get a white-glove lead and count toward the first cohort.</p>
+      <a class="btn" href="https://ibm.ent.box.com/s/vqkufa6fez5zqxm1b2qpvzgrj4o6wfar">Tagging instructions</a>
+    </div>
+  </div>
+
+  <h3 style="margin:36px 0 6px">Results from production</h3>
+  <p class="sub" style="margin-bottom:14px">Leena AI customer names are withheld pending reference approval. AskHR is IBM's own result on watsonx Orchestrate, not a Leena AI result.</p>
+  <div class="kv" style="margin-top:0">
+    <div class="card"><b>92%</b><span>of employee support requests resolved within minutes</span><small>Diversified industrial group, 35,000+ employees</small></div>
+    <div class="card"><b>6 hours</b><span>turnaround across HR, IT and finance, down from 2 days</span><small>Global beverage company, 65,000+ employees</small></div>
+    <div class="card"><b>70%+</b><span>of questions resolved in real time</span><small>Global commercial insurer, 6,000+ employees</small></div>
+    <div class="card"><b>94%</b><span>of employee inquiries handled by AskHR</span><small>IBM, Client Zero</small></div>
+  </div>
+</div></div></section>
+
+<!-- DEMO -->
+<section class="view" id="v-demo"><div class="band"><div class="wrap">
+  <h2>See it run: the TechXchange demo</h2>
+  <p class="sub">Leena AI's HR, IT and finance agents working inside IBM watsonx Orchestrate. Five minutes. Send this to a prospect after a first call, before the deck.</p>
+  <div class="vid"><video id="vid" controls preload="metadata" poster="poster.jpg" src="demo.mp4"></video></div>
+  <div class="chap" id="chap"></div>
+  <div class="grid" style="margin-top:28px">
+    <div class="card"><span class="tag">Step 1</span><h3 style="margin-top:12px">Understands the intent</h3><p>"Why was my pay different?" is really an overtime or leave question.</p></div>
+    <div class="card"><span class="tag">Step 2</span><h3 style="margin-top:12px">Works across systems</h3><p>Reads payroll and attendance under the employee's own sign-in and permissions.</p></div>
+    <div class="card"><span class="tag">Step 3</span><h3 style="margin-top:12px">Acts within policy</h3><p>Applies the change and routes approval. A person steps in where policy requires one.</p></div>
+    <div class="card"><span class="tag">Step 4</span><h3 style="margin-top:12px">Governed end to end</h3><p>watsonx Orchestrate applies guardrails and keeps a trace of every step.</p></div>
+  </div>
+  <p class="note">The recording still labels the agent "Universal HR Assistant". Say "agent" when you present.</p>
+</div></div></section>
+
+<!-- PLAN -->
+<section class="view" id="v-plan"><div class="band"><div class="wrap">
+  <h2>The go-to-market plan, phase by phase</h2>
+  <p class="sub">Four phases take us from partner meetings to a motion partners run on their own. Phase 2 is happening now.</p>
+  <div class="tl">
+    <div class="ph done"><span class="tag g">Done</span><h3 style="margin-top:10px">Foundation</h3><div class="when">Through Nov 2026</div>
+      <ul><li>IBM Ecosystem Partner meetings at IBM TechXchange</li><li>Sales play, pitch deck, discovery guide and battlecards published</li><li>Sellers video filmed</li></ul></div>
+    <div class="ph now"><span class="tag o">Now</span><h3 style="margin-top:10px">Launch</h3><div class="when">December 2026</div>
+      <ul><li>TechZone sandbox live Dec 4</li><li>Leena AI announcement with quotes, week of Dec 14</li></ul></div>
+    <div class="ph"><span class="tag">Next</span><h3 style="margin-top:10px">White-glove</h3><div class="when">First 20–30 deals</div>
+      <ul><li>Leena AI lead on every tagged deal</li><li>Agent in a Day with each client</li><li>Client event at the One Madison Innovation Studio, Feb 3, 2:30–5:30 PM ET</li><li>Lessons captured after each deal</li></ul></div>
+    <div class="ph"><span class="tag">Then</span><h3 style="margin-top:10px">Repeat &amp; scale</h3><div class="when">Q1 2027 onward</div>
+      <ul><li>On-premises GA planned Q1 2027</li><li>External announcement with a client</li><li>YourLearning course and IBM Podcast</li><li>Partners certified to run deals alone</li><li>Motion extended to more IBM partners</li></ul></div>
+  </div>
+
+  <h3 style="margin:40px 0 6px">Launch tracker</h3>
+  <p class="sub" style="margin-bottom:14px">Status as of December 3, 2026.</p>
+  <table class="stack">
+    <thead><tr><th>Activity</th><th>Status</th><th>Where it stands</th><th>Target</th></tr></thead>
+    <tbody id="trk"></tbody>
+  </table>
+
+  <h3 style="margin:40px 0 14px">Client events</h3>
+  <div class="grid">
+    <div class="card"><span class="tag o">Feb 3, 2027 · 2:30–5:30 PM ET</span><h3 style="margin-top:12px">Client event at the One Madison Innovation Studio</h3><p>Leena AI and IBM will host clients at the One Madison Innovation Studio to see the HR, IT and finance agents run in watsonx Orchestrate, with a Leena AI-based studio asset. Invite your clients and prospects, and use it to book an Agent in a Day.</p></div>
+    <div class="card"><span class="tag g">Completed</span><h3 style="margin-top:12px">IBM TechXchange</h3><p>Meetings with IBM Ecosystem Partners, with solution architect follow-ups under way, and the five-minute demo now on the Demo tab.</p></div>
+  </div>
+</div></div></section>
+
+<!-- PARTNERS -->
+<section class="view" id="v-partners"><div class="band"><div class="wrap">
+  <h2>Selling with IBM Ecosystem Partners</h2>
+  <p class="sub">IBM Ecosystem Partners already sell and deliver IBM to the clients this play targets. They lead the client relationship; IBM and Leena AI stand behind every deal.</p>
+  <div class="cta" style="margin-bottom:28px">
+    <div style="max-width:70ch"><h3 style="color:#fff">How Ecosystem Partners work with us</h3>
+    <p>Partners bring Leena AI to their clients alongside watsonx Orchestrate, co-sell with IBM, and deliver with Leena AI at their side for the first 20–30 deals. Enablement, the TechZone sandbox and the full seller kit are open to every IBM Ecosystem Partner. TD SYNNEX, our VAD, is available as a point of reference or for help if needed.</p></div>
+    <a class="btn" href="#resources">Partner kit</a>
+  </div>
+  <table class="stack">
+    <thead><tr><th>Who</th><th>Role</th><th>What they do</th><th>Next step</th></tr></thead>
+    <tbody id="ptab"></tbody>
+  </table>
+</div></div></section>
+
+<!-- WHITE GLOVE -->
+<section class="view" id="v-white-glove"><div class="band"><div class="wrap summary">
+  <div>
+    <h2>White-glove for the first 20–30 deals</h2>
+    <p class="sub">Every IBM seller, partner and client in the first cohort gets a named Leena AI team from first call to go-live. Each step is written down as it happens, which is how the program becomes repeatable.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div>
+    <div class="card soft">
+      <div class="big">20–30</div>
+      <p style="margin-top:8px">deals handled end to end by Leena AI alongside IBM and the partner before the motion moves to partner-led.</p>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>How it becomes repeatable</h3>
+      <ul class="ticks">
+        <li>A short write-up after every deal: what worked, what slowed it down</li>
+        <li>Discovery questions, demo flows and proposals updated from real deals</li>
+        <li>Partner teams shadow, then lead, then run deals on their own</li>
+        <li>The playbook is published here for every new partner</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Measure from day one</h3>
+      <ul class="ticks">
+        <li>Auto-resolution rate</li><li>Time to resolution</li><li>Hours returned to HR, IT and finance</li><li>Adoption and satisfaction</li>
+      </ul>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ENABLEMENT -->
+<section class="view" id="v-enablement"><div class="band"><div class="wrap">
+  <h2>Enablement, TechZone and discovery</h2>
+  <p class="sub">Training follows up our TechXchange partner meetings and is built for the people in front of clients and the people who build the solution.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Technical</span><h3 style="margin-top:12px">Solution architects &amp; engineers</h3><p>Architecture, per-user identity, integrations with HR, IT and finance systems, security review, and deployment on IBM Cloud, AWS or on-premises. Hands-on in TechZone.</p></div>
+    <div class="card"><span class="tag">Client-facing</span><h3 style="margin-top:12px">Sellers &amp; account teams</h3><p>The sales play, the six signals, first-call rebuttals, the five-minute demo and tagging in ISC. Horizon leader enablement is under way.</p></div>
+    <div class="card"><span class="tag">Delivery</span><h3 style="margin-top:12px">Partner delivery teams</h3><p>Agent in a Day, shadowing on white-glove deals, configuration and handover to the client's support team.</p></div>
+  </div>
+  <div class="card soft" style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:center">
+    <div><span class="tag g">Live December 4</span><h3 style="margin-top:12px">TechZone sandbox</h3><p>A ready-to-use Leena AI and watsonx Orchestrate environment on IBM TechZone for demos, proofs of concept and training. A how-to-use guide is being finalized.</p></div>
+    <div><a class="btn" style="background:var(--blue);color:#fff" href="https://techzone.ibm.com/">Open IBM TechZone ↗</a></div>
+  </div>
+
+  <h3 style="margin:40px 0 6px">The six sales signals</h3>
+  <p class="sub" style="margin-bottom:14px">Two or more in one call means the account is ready for a Leena AI and watsonx Orchestrate conversation.</p>
+  <div class="sig" id="sig"></div>
+
+  <div class="summary" style="margin-top:36px">
+    <div class="card">
+      <h3>Call sheet: ten questions</h3>
+      <p class="sub" style="margin-bottom:10px">Ask four or five, then listen.</p>
+      <ol class="q" id="qs"></ol>
+    </div>
+    <div class="card soft">
+      <h3>Close the call</h3>
+      <p style="color:var(--ink2)">Play the need back in the client's words, propose an <b>Agent in a Day</b>, and book it before the call ends.</p>
+      <ul class="ticks" style="margin-top:12px">
+        <li>Pick the first use case from the highest-volume requests</li>
+        <li>See the agents run on the client's scenarios</li>
+        <li>Size the volume and value together</li>
+        <li>Agree the go-live plan, owners and a decision date</li>
+      </ul>
+      <p class="note">Who to bring: HR or IT service owner, enterprise architect, security lead, business sponsor. Never quote price on a first call.</p>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- RESOURCES -->
+<section class="view" id="v-resources"><div class="band"><div class="wrap">
+  <h2>Seller kit and contacts</h2>
+  <p class="sub">The use case resources on IBM Seismic, in the order you'll use them. Seismic links need an IBM login; partners should ask their IBM contact for partner copies.</p>
+  <div class="grid res" id="res"></div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3>IBM Software Narrative</h3><p>The presentation and overview video this sales play connects to.</p><a class="go" href="https://ibm.seismic.com/Link/Content/DCVmXFFWB2TXQGfQbRJXP7p4dRDd" style="display:inline-block;margin-top:14px;font-weight:600">Open on Seismic ↗</a></div>
+    <div class="card"><h3>Request a client demo</h3><p>Book a personalized demo of watsonx Orchestrate with Leena AI agents.</p><a href="https://www.ibm.com/forms/mkt-demo-dataaiwatsonxorch" style="display:inline-block;margin-top:14px;font-weight:600">Demo request form ↗</a></div>
+    <div class="card"><h3>Feedback on this play</h3><p>Tell us what to improve in the sales play, use cases or assets.</p><a href="https://forms.office.com/r/dDgPUp6u8U" style="display:inline-block;margin-top:14px;font-weight:600">Share feedback ↗</a></div>
+  </div>
+
+  <h3 style="margin:40px 0 14px">Key contacts</h3>
+  <div class="people" id="ppl"></div>
+</div></div></section>
+</main>
+
+<footer><div class="band" style="padding-block:22px"><div class="wrap"><span>Leena AI × IBM watsonx Orchestrate · Go-to-market plan</span><span>IBM Confidential · IBM sellers and authorized business partners</span></div></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SC={live:'s-live',prog:'s-prog',sched:'s-sched',tbd:'s-tbd'};
+const tracker=[
+ ["TechZone sandbox","prog","In progress","Final review Dec 3; how-to-use guide in progress","Dec 4"],
+ ["Leena AI announcement with quotes","prog","In progress","Published by Leena AI; quotes in review","Week of Dec 14"],
+ ["External announcement","tbd","TBD","Needs a named client; looking at an earlier option","Q1 2027"],
+ ["Sellers video","prog","In progress","Filmed Nov 15; in review","End of Nov"],
+ ["Beyond the Blueprint video and blog","prog","In progress","Blog and case study in progress; video call scheduled","Early Dec"],
+ ["Seller enablement: Horizon leaders","prog","In progress","Complete for SE; Central and West to follow",""],
+ ["Client event, One Madison Innovation Studio","sched","Scheduled","Confirmed for 2:30–5:30 PM ET","Feb 3"],
+ ["Innovation Studio: Leena AI-based asset","prog","In progress","Studio visit planned with the CMO","Dec"],
+ ["Corporate comms events","tbd","TBD","",""],
+ ["IBM Podcast","tbd","Planned","","Q1 2027"],
+ ["YourLearning course","tbd","TBD","Starts after on-prem release; working with the Seismic lead","Q1 2027"],
+ ["Existing clients moving to watsonx Orchestrate","live","Ongoing","Client list being assembled","Ongoing"]];
+document.getElementById('trk').innerHTML=tracker.map(([a,k,s,c,d])=>`<tr><td>${esc(a)}</td><td><span class="st ${SC[k]}">${esc(s)}</span></td><td>${esc(c)}</td><td class="when">${esc(d)}</td></tr>`).join('');
+const partners=[
+ ["IBM Ecosystem Partners","Lead","Own the client relationship; sell, deliver and support","Put solution architects and client-facing teams through enablement"],
+ ["IBM sellers","Co-sell","Source accounts and co-sell; sales play live, Horizon leader enablement under way","Tag first opportunities with Leena.ai"],
+ ["Leena AI","White-glove","Hands-on with the seller, partner and client on the first 20–30 deals","Assign a named lead to every tagged deal"],
+ ["TD SYNNEX","VAD (supporting)","Point of reference or help with ordering if needed; not leading","Partners contact as needed"]];
+document.getElementById('ptab').innerHTML=partners.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+const steps=[
+ ["Tag the opportunity","IBM seller or partner tags the deal Leena.ai in ISC; Leena AI assigns a named lead."],
+ ["Joint discovery","Leena AI joins the first client call to map the highest-volume requests and the systems behind them."],
+ ["Agent in a Day","One working session: pick the first use case, see the agents run on the client's scenarios, agree a decision date."],
+ ["Proposal","Joint proposal on IBM paper with the Ecosystem Partner. Pricing from the IBM price list only; TD SYNNEX can help with ordering if needed."],
+ ["Connect, configure, go live","Leena AI and partner delivery teams implement together against the 45-day target; the partner shadows every step."],
+ ["Capture the playbook","A short review after go-live updates the playbook for the next deal, then expand to IT and finance."]];
+document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div class="step"><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join('');
+const sig=[
+ ["Our AI stops at the edge of one system.","CIO, HRIS owner","Requests completed across systems"],
+ ["We're drowning in repeat tickets.","Shared-services lead","Auto-resolution of repeat requests"],
+ ["Our people aren't at a desk.","CHRO, COO","Voice and messaging in 100+ languages"],
+ ["We tried AI and it stalled.","CIO, AI CoE lead","Prebuilt agents, scoped first release"],
+ ["We have too many bots and nobody governs them.","CIO, CISO","The enterprise agent management platform"],
+ ["We don't want to be locked in.","CFO, CIO, procurement","Open platform, usage and cost view"]];
+document.getElementById('sig').innerHTML=sig.map(([q,w,l])=>`<div class="card"><q>${esc(q)}</q><div class="who">${esc(w)}</div><div class="lead">Lead with: ${esc(l)}</div></div>`).join('');
+const qs=["What prompted you to look at this now?","How are employees getting HR, IT and finance help today?","What share of tickets are the same few questions?","Walk me through a job change. How many systems does it touch?","Which request still stalls between the answer and the completed task?","How many AI agents run today, and who owns each one?","When an auditor asks why an agent acted, what can you show?","What does this cost today, and what if it's still unsolved next year?","Who else will be involved, and how do you usually evaluate this?","If we solved this, what would you want to see in a year?"];
+document.getElementById('qs').innerHTML=qs.map(q=>`<li>${esc(q)}</li>`).join('');
+const S='https://ibm.seismic.com/apps/doccenter/861ea1fd-99e0-44d7-9135-85412e5c28d1/doc/%252Fdd3359e5f7-a856-a91b-7688-41024b2ac637%252FdfNTY4NmVhOWItY2RkNS04ZWY3LTZkNzItZTQwZjczMWUyMjk1%252CPT0%253D%252CRGF0YSBQbGF0Zm9ybQ%253D%253D%252FdfNDRmODBlMzMtY2ViMC0zMDI1LTVhNDEtNzg2OTg4MWVmZDBl%252C';
+const O='Others%252FdfOTRiYmU4NTQtNWY4NC03Y2QyLWZjYWUtOGIxYmFmZjkyZThk%252CPT0%253D%252C';
+const W='PT0%253D%252Cd2F0c29ueCBPcmNoZXN0cmF0ZQ%253D%253D%252FdfOTRiYmU4NTQtNWY4NC03Y2QyLWZjYWUtOGIxYmFmZjkyZThk%252CPT0%253D%252C';
+const res=[
+ ["1. Pitch deck","The client meeting deck, with speaker notes and a 15-minute short version.","Sellers and partners",S+O+"Q2xpZW50IHByZXNlbnRhdGlvbg%253D%253D%252Flf7b336b0e-4979-479e-9164-e44e05e60fc5//"],
+ ["2. Demo","The five-minute recorded demo of the agents in watsonx Orchestrate.","Sellers and partners",S+O+"RGVtbw%253D%253D%252Flf676fb6bd-e930-4986-b926-eefe1aa25ce6//"],
+ ["3. Demo script","Talk track and flow for running the demo live.","Sellers and partners",S+O+"RGVtbw%253D%253D%252Flf5e2d5ee7-48db-4b53-9eca-587be49ed5b8//"],
+ ["4. Objection handling guide","Pushback later in the deal: price, risk, timing.","Sellers and partners",S+W+"T2JqZWN0aW9uIEhhbmRsaW5n%252Flf86c60690-a5aa-4d87-9871-4e8ccb7b5049//"],
+ ["5. Competitive battlecards","Twelve one-page cards for when a competitor is named.","IBM internal only",S+O+"Q29tcGV0aXRpdmU%253D%252Flf0bfb0e57-07d2-4c32-9715-88b2a93a033f//"],
+ ["6. Customer wins","The pattern behind our first deals.","Sellers and partners",S+O+"Q2xpZW50IHN0b3J5%252Flf1092dbfa-48b0-4629-89f2-a3e6ec3c5966//"],
+ ["7. Discovery guide","Signals, questions, first-call rebuttals and next steps.","IBM sellers and authorized partners",S+W+"UXVpY2sgcmVmZXJlbmNlIGd1aWRl%252Flf6ec2d69c-0164-436e-b896-31b8810e3d44//"]];
+document.getElementById('res').innerHTML=res.map(([t,d,a,u])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="aud">${esc(a)}</div><a class="go" href="${esc(u)}">Open on Seismic</a></div>`).join('');
+const ppl=[
+ ["Sophie Kim Yen Liem","Product Marketing Manager","Sky.Liem@ibm.com"],
+ ["Jyotsna K Narayanan","Product Manager","karungan@us.ibm.com"],
+ ["Camilo Rojas","Data and AI WW Sales Director, watsonx","camilo@ibm.com"],
+ ["Jason Leiby","Global Product Architect","Jason.Leiby@ibm.com"],
+ ["Hannah Elwell","Director of IBM Partnerships, Leena AI","hannah.elwell@leena.ai"]];
+document.getElementById('ppl').innerHTML=ppl.map(([n,r,e])=>`<div class="card"><h3>${esc(n)}</h3><div class="r">${esc(r)}</div><a href="mailto:${esc(e)}">${esc(e)}</a></div>`).join('');
+const ch=[["Intro",0],["HR knowledge",26],["HR actions",58],["HR pay",84],["HR escalation",102],["HR letters",130],["IT password reset",180],["IT software",206],["IT tickets",226],["Finance",244]];
+const v=document.getElementById('vid');
+document.getElementById('chap').innerHTML=ch.map(([t,s])=>`<button data-s="${s}">${esc(t)} · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</button>`).join('');
+document.getElementById('chap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;v.currentTime=+b.dataset.s;v.play().catch(()=>{})});
+document.getElementById('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('Leena.ai');e.target.textContent='Copied'}catch{e.target.textContent='Select: Leena.ai'}});
+const ids=['overview','sales-play','demo','plan','partners','white-glove','enablement','resources'];
+const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:'overview';
+ for(const x of document.querySelectorAll('.view'))x.classList.toggle('on',x.id==='v-'+id);
+ for(const a of document.querySelectorAll('nav a')){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ if(id!=='demo')v.pause();window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
